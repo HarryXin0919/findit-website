@@ -1825,7 +1825,7 @@
             window.addEventListener('load', () => { loaded = true; });
             function tick(now){
                 if (start == null) start = now;
-                let t = Math.min(100, Math.floor((now - start) / 700 * 100));
+                let t = Math.min(100, Math.floor((now - start) / 1700 * 100));
                 if (!loaded) t = Math.min(t, 92);                       // hold near the end until fully loaded
                 if (t > shown) shown = t;
                 if (pctEl) pctEl.textContent = shown;
@@ -1846,11 +1846,11 @@
                     boxes.forEach(b => { b.classList.remove('scan'); b.classList.add('dim'); });   // spotlight
                     if (boxes.length){ boxes[targetIdx].classList.remove('dim'); boxes[targetIdx].classList.add('lit'); }
                     if (tagEl){ tagEl.removeAttribute('data-i18n'); tagEl.textContent = (typeof lang !== 'undefined' && lang === 'en') ? 'Found · Entering' : '已找到 · 进入'; }
-                    setTimeout(reveal, 250);
+                    setTimeout(reveal, 1100);                          // dwell so the box's glow + twin-ping (~1s) actually plays out
                 }
             }
             requestAnimationFrame(tick);
-            setTimeout(reveal, 2200);                                   // safety: never leave the hero paused
+            setTimeout(reveal, 4500);                                   // safety: never leave the hero paused
         })();
 
         // ========== Inertia smooth-scroll + scroll parallax + unbox scene ==========
