@@ -4,15 +4,17 @@
 
 # FindItem · 寻物
 
-**30-second part location: scan · beep · find**
-**扫码、响铃、定位 —— 30 秒找到任意零件**
+**Scan · beep · find — open-source smart parts locator**
+**扫码、响铃、定位 —— 开源智能零件查找系统**
 
-[![Live demo](https://img.shields.io/badge/live-demo-61C4E3?style=flat-square&labelColor=0B0E11&logo=github&logoColor=white)](https://harryxin0919.github.io/findit-website/)
+[![Official case study](https://img.shields.io/badge/official-case%20study-61C4E3?style=flat-square&labelColor=0B0E11)](https://harryxin.com/projects/finditem)
+[![GitHub Pages mirror](https://img.shields.io/badge/mirror-GitHub%20Pages-8B949E?style=flat-square&labelColor=0B0E11&logo=github&logoColor=white)](https://harryxin0919.github.io/findit-website/)
 [![Pages deploy](https://img.shields.io/github/deployments/HarryXin0919/findit-website/github-pages?style=flat-square&label=pages&labelColor=0B0E11&color=2ea44f)](https://github.com/HarryXin0919/findit-website/deployments)
-![Find in 30s](https://img.shields.io/badge/find_in-30s-61C4E3?style=flat-square&labelColor=0B0E11)
 [![License: MIT](https://img.shields.io/badge/license-MIT-61C4E3?style=flat-square&labelColor=0B0E11)](LICENSE)
 
-🌐 **Live / 线上**: <https://harryxin0919.github.io/findit-website/>
+🌐 **Official case study / 正式案例页**: <https://harryxin.com/projects/finditem>
+
+🪞 **GitHub Pages mirror / 备用镜像**: <https://harryxin0919.github.io/findit-website/>
 
 </div>
 
@@ -20,13 +22,17 @@
 
 ## 🎯 About / 关于项目
 
-**EN** — FindItem is an **open-source** smart parts locator. Each parts bin is equipped with an ESP32, LED, and buzzer — search for a part by phone or web, and the target bin instantly lights up and beeps. From search to pickup: under 30 seconds.
+**EN** — FindItem is an **open-source** smart parts locator. The completed V1 is a one-bin ESP32-C3 reference prototype using an LED, buzzer, and MQTT command. The school target is about 30 bins in a 3 rows × 10 layout; central and row-organized control are still under evaluation.
 
-This repository is the **public-facing landing page** of the project — a vanilla static website that explains how the system works, showcases the five core features, and includes an interactive end-to-end demo.
+This repository is the independent **GitHub Pages mirror** of the project page. Its interaction is a static demo: it does not connect to MQTT, FastAPI, WebUSB, the school network, or physical hardware.
 
-**中文** — 一个**开源**的智能零件定位系统。每个零件箱装上 ESP32 + LED + 蜂鸣器——通过手机或网页搜索零件,目标箱子自动响铃闪灯,从搜索到取件不到 30 秒。
+**中文** — 一个**开源**的智能零件定位系统。已完成的 V1 是单箱 ESP32-C3 参考原型，使用 LED、蜂鸣器与 MQTT 指令。学校目标现场约 30 箱，布局为 3 排 × 10；集中式与分排式控制仍在评估。
 
-本仓库是该项目的**官网/落地页**——一个纯静态网站,展示系统原理、5 大功能,并内置可交互的全流程演示。
+本仓库是项目页的独立 **GitHub Pages 备用镜像**。页面交互仅为静态模拟，不连接 MQTT、FastAPI、WebUSB、学校网络或实体设备。
+
+> The canonical URL is the portfolio case study above. Mirror navigation, relative asset paths, Google Fonts, and standalone storage keys intentionally remain independent from the `harryxin.com` integration.
+>
+> canonical 指向上方正式案例页；镜像的导航、相对资源路径、Google Fonts 与独立存储键保持自己的发布配置，不应直接被主站文件覆盖。
 
 ---
 
@@ -34,11 +40,11 @@ This repository is the **public-facing landing page** of the project — a vanil
 
 | Feature / 功能 | EN | 中文 |
 |---|---|---|
-| 🔍 **Smart Search / 模糊搜索** | Fuzzy match by name, model, or category — no exact codes needed | 按名称、型号或类别实时匹配,无需精确编号 |
-| 👥 **Multi-user / 多人并发** | Up to 7 simultaneous users, unique LED color + beep rhythm per user | 最多 7 人同时查找,每人独立 LED 颜色 + 蜂鸣节奏 |
-| 🔐 **Feishu Login / 飞书登录** | OAuth 2.0 sign-in | OAuth 2.0 身份验证 |
-| 🔋 **Battery Monitor / 电量监控** | Real-time voltage check, auto Feishu alerts on low battery | 实时电压检测,低电量自动飞书通知管理员 |
-| 📦 **Parts Management / 零件管理** | Admin CRUD dashboard, max 3 part types per bin | 管理员后台 CRUD,每个箱子最多 3 种零件 |
+| 🔍 **Smart Search / 关键词搜索** | Keyword match by name, model, or category — simple substring search | 按名称、型号或类别关键词匹配，简单子串搜索 |
+| 👥 **Multi-user / 多人并发** | *(Planned)* Up to 7 simultaneous users, unique LED color + beep rhythm per user | *(规划中)* 最多 7 人同时查找，每人独立 LED 颜色 + 蜂鸣节奏 |
+| 🔐 **Feishu Login / 飞书登录** | *(Planned)* OAuth 2.0 sign-in | *(规划中)* OAuth 2.0 身份验证 |
+| 🔋 **Battery Monitor / 电量监控** | *(Planned)* Real-time voltage check, auto Feishu alerts on low battery | *(规划中)* 实时电压检测，低电量自动飞书通知管理员 |
+| 📦 **Parts Management / 零件管理** | *(Planned)* Admin CRUD dashboard, max 3 part types per bin | *(规划中)* 管理员后台 CRUD，每个箱子最多 3 种零件 |
 
 ---
 
@@ -48,7 +54,7 @@ This repository is the **public-facing landing page** of the project — a vanil
 
 **EN**
 - Pure **HTML5 + inline CSS + vanilla JavaScript** — zero dependencies, zero build step
-- Fonts: **Inter** (Latin) + **Noto Sans SC** (CJK), loaded via Google Fonts
+- Fonts: **Sora**, **IBM Plex Sans / Mono** (Latin) + **Noto Sans SC** (CJK), loaded via Google Fonts
 - Dual themes: dark / light, **auto-switched by visitor's local time** (light from 7:00 to 19:00, dark otherwise)
 - Bilingual (EN / 中文) with seamless in-page toggle
 - Fully responsive, mobile-friendly
@@ -56,15 +62,18 @@ This repository is the **public-facing landing page** of the project — a vanil
 
 **中文**
 - 纯 **HTML5 + 内联 CSS + Vanilla JavaScript**,零依赖、零构建步骤
-- 字体:**Inter**(英文)+ **思源黑体 Noto Sans SC**(中文),通过 Google Fonts 加载
+- 字体:**Sora**、**IBM Plex Sans / Mono**(英文)+ **思源黑体 Noto Sans SC**(中文),通过 Google Fonts 加载
 - 深 / 浅双主题,**按访客本地时间自动切换**(7:00–19:00 浅色,其余深色)
 - 中英双语,页面内无刷新切换
 - 完整响应式,适配手机
 - 主色:`#61C4E3` 青蓝(深色面)/ `#0A7099` 深青(白昼面)
 
 ### Hardware + Backend / 硬件 + 后端
-- ESP32-C3 per bin · WiFi + WebSocket · Feishu OAuth + bot webhook
-- Backend service + database (in development / 开发中)
+- Completed reference prototype: 1 × ESP32-C3 + LED + buzzer + MQTT
+- Planned school site: about 30 bins · 3 rows × 10 · topology still under evaluation
+- Board/expander-only estimates: ¥360 per-bin nodes · ¥76 central minimum · ¥108 one expander per row · ¥132 three row controllers
+- Estimates exclude LEDs, buzzers, power, harnesses, connectors, and installation
+- Persistent DB, admin console, Feishu integration — planned / 规划中
 
 ---
 
@@ -72,7 +81,7 @@ This repository is the **public-facing landing page** of the project — a vanil
 
 ```text
 findit-website/
-├── index.html        # Main page / 主页(~1400 lines, inline <style> + <script>)
+├── index.html        # Main page / 主页(~2200 lines, inline <style> + <script>)
 ├── features.js       # Feature & step modal data + logic / 功能/步骤弹窗数据与逻辑
 ├── assets/
 │   └── banner.svg    # README banner / 自述文件横幅
@@ -111,14 +120,14 @@ After editing `index.html`, refresh your browser to see changes.
 | Want to change / 想改 | File / 文件 | Search for / 搜索 |
 |---|---|---|
 | Hero headline / Hero 大标题 | `index.html` | `hero_h1:` (in both zh + en dicts) |
-| Stat numbers / 数据(40箱、7人...) | `index.html` | `<div class="stat-num">` |
+| Stat numbers / 数据(30 箱、3 排...) | `index.html` | `<div class="stat-num">` |
 | 3-step explanation / 三步说明 | `index.html` | `step1_title:` etc. |
 | Feature cards / 功能卡 | `index.html` | `feat1_title:` etc. |
 | **01/02/03 step modals** / **步骤详情弹窗** | `features.js` | `stepDetails` |
 | **Feature modals / 功能详情弹窗** | `features.js` | `featureDetails` |
 | Roadmap phases / 路线图 | `index.html` | `tl-item` |
 | Brand color / fonts / 主色 / 字体 | `index.html` | `:root {` |
-| Background images / 背景图 | `img/cropped/` | Overwrite same-name `.jpg` / 覆盖同名 jpg |
+| Background visuals / 背景视觉 | pure CSS gradients / 纯 CSS 渐变 | n/a / 无位图资源 |
 
 ### About bilingual content / 关于双语文案
 
@@ -142,6 +151,9 @@ const en = { hero_h1: '...', ... };
 
 **中文** — **GitHub Pages 自动部署**——`main` 分支根目录直接被构建,推什么发什么:
 
+The mirror remains deployable here, while `<link rel="canonical">` and `og:url` point to `https://harryxin.com/projects/finditem`.
+镜像继续在 GitHub Pages 发布，但 canonical 与 `og:url` 统一指向 `https://harryxin.com/projects/finditem`。
+
 ```powershell
 git add .
 git commit -m "Update hero copy"
@@ -159,7 +171,7 @@ No build step, pure static hosting.
 | Principle / 原则 | EN | 中文 |
 |---|---|---|
 | **Apple-minimal** | Restrained weights (mostly 600 instead of 800), generous whitespace, consistent rhythm | 克制的字重(以 600 为主而非 800),宽松留白,统一节奏 |
-| **Visual punch retained** | Full-bleed photos on every section + slow Ken Burns motion | 每区块全屏背景大图 + 缓慢的 Ken Burns 微动 |
+| **Visual punch retained** | Bold gradients + accent color rhythm | 大色块渐变 + 主色调节奏 |
 | **Smooth motion** | 0.5s theme cross-fade, easing-out panel entry, scroll-triggered reveals | 0.5 秒主题过渡、面板入场缓动、滚动 reveal |
 | **Dual-shade accent** | Bright cyan on dark surfaces, deep cyan on light — both readable | 亮青用于深色面,深青用于浅色面,两边都清晰 |
 | **Accessible** | Honors `prefers-reduced-motion`, keeps focus rings, HTTPS-everywhere | 尊重 `prefers-reduced-motion`,保留键盘焦点环,全程 HTTPS |
@@ -171,9 +183,9 @@ No build step, pure static hosting.
 | Phase / 阶段 | Weeks / 时间 | Goal / 目标 | Status / 状态 |
 |---|---|---|---|
 | **Phase 1** | Week 1-2 / 第 1-2 周 | MVP prototype · 1 bin, breadboard, basic search + beep / MVP 原型 | ✅ Done / 完成 |
-| **Phase 2** | Week 3-4 / 第 3-4 周 | Auth + multi-user · Feishu login, DB, concurrency / 登录 + 多人 | ✅ Done / 完成 |
-| **Phase 3** | Week 5-6 / 第 5-6 周 | Production · PCB, 3D case, firmware / 量产:PCB、外壳、固件 | 🚧 In progress / 进行中 |
-| **Phase 4** | Week 7-8 / 第 7-8 周 | Deploy · 40 units, parts catalog, go-live / 部署 40 套、录入零件、上线 | 📋 Planned / 计划中 |
+| **Phase 2** | Now / 现在 | 30-bin architecture study · compare per-bin, central, and row-organized control / 30 箱架构评估 | 🧭 Evaluating / 评估中 |
+| **Phase 3** | Planned / 规划中 | One-row pilot · validate 10-bin harness, power, labels, and recovery / 一排 10 箱试点 | 📋 Planned / 规划中 |
+| **Phase 4** | Planned / 规划中 | School rollout · about 30 bins across 3 rows / 学校约 30 箱、3 排分阶段部署 | 📋 Planned / 规划中 |
 
 ---
 
