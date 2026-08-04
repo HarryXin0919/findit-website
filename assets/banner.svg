@@ -41,7 +41,7 @@
   <text x="434" y="212" font-family="'Helvetica Neue', 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', Arial, sans-serif" font-weight="400" font-size="30" fill="#9AA7B2">Smart Parts Locator &#183; &#23547;&#29289;</text>
 
   <!-- tagline -->
-  <text x="436" y="266" font-family="'Helvetica Neue', 'Segoe UI', Arial, sans-serif" font-weight="600" font-size="22" letter-spacing="3" fill="#61C4E3">SCAN &#183; BEEP &#183; FIND &#8212; UNDER 30 SECONDS</text>
+  <text x="436" y="266" font-family="'Helvetica Neue', 'Segoe UI', Arial, sans-serif" font-weight="600" font-size="22" letter-spacing="3" fill="#61C4E3">SCAN &#183; BEEP &#183; FIND &#8212; OPEN SOURCE</text>
 
   <!-- team tag -->
   <text x="438" y="308" font-family="'Helvetica Neue', 'Segoe UI', Arial, sans-serif" font-weight="500" font-size="17" letter-spacing="4" fill="#5A6671">OPEN SOURCE · MIT</text>

@@ -3,24 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>寻物 FindItem — 智能零件定位系统</title>
-    <meta name="description" content="寻物 FindItem — 开源零件定位系统：手机扫码搜索，对应零件箱响铃闪灯，30 秒内定位。基于 ESP32 + FastAPI + MQTT，支持多人并发、深浅双主题、中英双语。">
+    <title>寻物 FindItem — 开源零件定位系统</title>
+    <meta name="description" content="寻物 FindItem：已完成单箱 ESP32-C3、LED、蜂鸣器与 MQTT 参考原型；约 30 箱学校部署仍在评估。本页为静态互动模拟。">
     <meta name="author" content="FindItem">
     <meta name="theme-color" content="#0A0C0F" media="(prefers-color-scheme: dark)">
     <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
     <meta name="color-scheme" content="light dark">
-    <link rel="canonical" href="https://harryxin0919.github.io/findit-website/">
+    <link rel="canonical" href="https://harryxin.com/projects/finditem">
     <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="寻物 FindItem — 开源零件定位系统">
-    <meta property="og:description" content="扫码搜索，箱子响铃，30 秒定位。ESP32 + FastAPI + MQTT，多人并发、自托管可控。">
-    <meta property="og:url" content="https://harryxin0919.github.io/findit-website/">
+    <meta property="og:description" content="单箱 ESP32-C3 参考原型已完成；约 30 箱、3 排 × 10 的学校部署仍在评估。本页为静态互动模拟。">
+    <meta property="og:url" content="https://harryxin.com/projects/finditem">
     <meta property="og:locale" content="zh_CN">
     <meta property="og:locale:alternate" content="en_US">
     <!-- Twitter -->
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="寻物 FindItem — 开源零件定位系统">
-    <meta name="twitter:description" content="扫码搜索，箱子响铃，30 秒定位。ESP32 + FastAPI + MQTT。">
+    <meta name="twitter:description" content="单箱参考原型已完成；约 30 箱学校部署仍在评估。本页为静态互动模拟。">
     <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Crect%20width='24'%20height='24'%20rx='5'%20fill='%230A0C0F'/%3E%3Cg%20fill='none'%20stroke='%2361C4E3'%20stroke-width='2.2'%20stroke-linecap='round'%3E%3Ccircle%20cx='10.5'%20cy='10.5'%20r='5'/%3E%3Cline%20x1='14.5'%20y1='14.5'%20x2='19'%20y2='19'/%3E%3C/g%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -62,6 +62,7 @@
             --state-ok: #2FB7A0;              /* success: teal-green, harmonized to cyan (not iOS green) */
             --state-ok-hover: #259a86;
             --state-ok-dim: rgba(47,183,160,0.15);
+            --state-ok-on: #0B0E11;           /* dark text on bright ok bg — meets ≥4.5:1 in dark mode */
             --font-display: 'Sora', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', sans-serif;
             --font-body: 'IBM Plex Sans', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', sans-serif;
             --font-mono: 'IBM Plex Mono', 'Noto Sans SC', ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -112,6 +113,9 @@
             --accent-on: #06303d;            /* dark ink on bright-cyan fills (~7.5:1 on #61C4E3) */
             --accent-hero: #1593C0;          /* hero headline highlight — brighter cyan, ~3:1 on light (large text) */
             --accent-2: #2E7FCB;             /* light: deeper electric-blue, glow only — NEVER text */
+            --state-ok: #0E7F6A;              /* dark enough for white text ~4.8:1 */
+            --state-ok-hover: #0B6A59;        /* preserves white-text contrast on hover */
+            --state-ok-on: #ffffff;           /* light mode: white text on dark ok bg */
             --accent-grad: linear-gradient(115deg, #61C4E3 0%, #61C4E3 40%, #3E96E6 100%);
             --glow: 0 6px 18px rgba(21,147,192,.20);
             --grid-dot: rgba(10,112,153,.12);
@@ -151,6 +155,12 @@
             --grad-features: linear-gradient(160deg, #eef4f7 0%, #f5f5f7 70%);
             --grad-roadmap:  radial-gradient(circle at 72% 48%, rgba(46,155,196,0.12), rgba(245,245,247,0) 58%), #f5f5f7;
             --grad-demo:     linear-gradient(205deg, #eef5f8 0%, #f5f5f7 65%);
+        }
+
+        /* Accessibility utilities */
+        .sr-only {
+            position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+            overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
         }
 
         /* Nav */
@@ -547,8 +557,8 @@
         .step p { font-size: 15px; color: var(--text-dim); line-height: 1.6; }
         .step-more { margin-top: 16px; font-size: 14px; font-weight: 500; color: var(--accent-ink); opacity: 0.9; transition: opacity 0.3s, transform 0.3s; }
         .step:hover .step-more { opacity: 1; transform: translateX(3px); }
-        .demo-back-btn { display: inline-flex; align-items: center; background: none; border: none; color: var(--text-dim); font-size: 14px; font-weight: 500; cursor: pointer; padding: 4px 0; margin-bottom: 14px; transition: color 0.2s; }
-        .demo-back-btn:hover { color: var(--text); }
+        .demo-back-btn { display: inline-flex; align-items: center; justify-content: center; background: none; border: none; color: var(--text-dim); font-size: 14px; font-weight: 500; cursor: pointer; min-width: 44px; min-height: 44px; padding: 0 8px; margin-bottom: 14px; transition: color 0.2s; border-radius: 8px; }
+        .demo-back-btn:hover { color: var(--text); background: var(--surface); }
         @media (max-width: 768px) { .steps { grid-template-columns: 1fr; gap: 16px; } }
 
         /* Features */
@@ -575,17 +585,20 @@
 
         /* Flow Steps */
         .flow-steps {
-            display: flex; justify-content: center; align-items: center; gap: 0; margin-bottom: 48px;
+            display: flex; justify-content: center; align-items: flex-start; gap: 0; margin-bottom: 48px;
         }
         .flow-step {
             display: flex; align-items: center; gap: 0;
+            min-width: 44px; min-height: 44px; justify-content: center;
+            padding: 0 4px;
         }
         .flow-step-dot {
-            width: 36px; height: 36px; border-radius: 50%;
+            width: 44px; height: 44px; border-radius: 50%;
             background: var(--surface); border: 2px solid var(--surface-border);
             display: flex; align-items: center; justify-content: center;
-            font-size: 14px; font-weight: 700; color: var(--text-dimmer);
+            font-size: 15px; font-weight: 700; color: var(--text-dimmer);
             transition: all 0.4s;
+            flex-shrink: 0;
         }
         .flow-step.active .flow-step-dot {
             background: var(--accent); border-color: var(--accent); color: var(--accent-on);
@@ -606,7 +619,7 @@
             margin: 0 4px; transition: background 0.4s;
             align-self: center;
         }
-        .flow-step-inner { display: flex; flex-direction: column; align-items: center; position: relative; }
+        .flow-step-inner { display: flex; flex-direction: column; align-items: center; position: relative; min-height: 44px; justify-content: center; }
 
         /* Entry Cards */
         .entry-cards {
@@ -671,6 +684,40 @@
         }
         .demo-btn:hover { background: var(--accent-hover); }
         .demo-btn.active { background: var(--accent); color: var(--accent-on); }
+
+        /* Demo result buttons — full-width card, left-right layout, word wrap */
+        .demo-item-btn {
+            display: flex; justify-content: space-between; align-items: center; gap: 12px;
+            width: 100%; min-height: 44px; padding: 10px 16px;
+            background: var(--surface);
+            border: 1px solid var(--surface-border); border-radius: 12px;
+            cursor: pointer; transition: all 0.2s;
+            font: inherit; text-align: left; color: var(--text);
+        }
+        .demo-item-btn:hover { border-color: var(--demo-item-hover-border); background: var(--surface-hover); }
+        .demo-item-btn.active { border-color: var(--accent); background: var(--demo-active-bg); }
+        .demo-item-btn:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
+        .demo-item-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+        .demo-item-name { font-size: 15px; font-weight: 500; word-break: break-word; line-height: 1.4; }
+        .demo-item-meta { font-size: 12px; color: var(--text-dimmer); word-break: break-word; line-height: 1.4; }
+        .demo-btn-label {
+            flex-shrink: 0; padding: 6px 14px; border-radius: 980px;
+            background: var(--accent); color: var(--accent-on);
+            font-size: 13px; font-weight: 600; white-space: nowrap;
+        }
+        .demo-item-btn.active .demo-btn-label { background: var(--state-ok); color: var(--state-ok-on); }
+
+        /* Demo status / live region */
+        .demo-status {
+            min-height: 20px; font-size: 13px; color: var(--text-dim);
+            margin-bottom: 8px; padding: 0 2px;
+        }
+
+        @media (max-width: 375px) {
+            .demo-item-btn { padding: 10px 12px; gap: 8px; }
+            .demo-btn-label { padding: 5px 10px; font-size: 12px; }
+            .demo-item-name { font-size: 14px; }
+        }
 
         /* Locate animation — isometric bin, unified with the loader / Live Locator bin motif */
         .locate-panel { text-align: center; }
@@ -746,8 +793,8 @@
         .demo-action-btn.primary:hover { background: var(--accent-hover); --btn-s: 1.02; box-shadow: var(--glow); }
         .demo-action-btn.secondary { background: var(--surface); color: var(--text); border: 1px solid var(--surface-border); }
         .demo-action-btn.secondary:hover { border-color: var(--surface-hover); }
-        .demo-action-btn.success { background: var(--state-ok); color: #fff; }
-        .demo-action-btn.success:hover { background: var(--state-ok-hover); }
+        .demo-action-btn.success { background: var(--state-ok); color: var(--state-ok-on); }
+        .demo-action-btn.success:hover { background: var(--state-ok-hover); color: var(--state-ok-on); }
         .demo-actions { display: flex; gap: 12px; justify-content: center; margin-top: 32px; flex-wrap: wrap; }
 
         @media (max-width: 768px) {
@@ -755,7 +802,6 @@
             .confirm-stats { grid-template-columns: 1fr; }
             .flow-steps { gap: 0; }
             .flow-step-line { width: 24px; }
-            .flow-step-dot { width: 30px; height: 30px; font-size: 12px; }
         }
 
         /* card / demo-box / locate-box / confirm-stat backgrounds are now theme-aware via --card-bg / --surface — no light override needed */
@@ -872,7 +918,7 @@
     </nav>
 
     <!-- Mobile menu — a designed drawer, not a hidden desktop bar -->
-    <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true" inert>
         <a href="#how" data-i18n="nav_how">原理</a>
         <a href="#features" data-i18n="nav_features">功能</a>
         <a href="#demo" data-i18n="nav_demo">演示</a>
@@ -886,15 +932,15 @@
     <section class="hero section-bg hero-bg" id="main" tabindex="-1" style="outline:none">
         <canvas class="hero-grid" aria-hidden="true"></canvas>
         <div class="hero-glow"></div>
-        <div class="hero-label" data-i18n="hero_label">开源零件定位系统 · ESP32 + FastAPI + MQTT</div>
-        <h1 data-i18n="hero_h1" data-i18n-html><span class="it">30 秒</span><br>找到你要的<span class="it">零件</span></h1>
-        <p class="hero-sub" data-i18n="hero_sub">扫码搜索，箱子响铃，秒级定位 · ESP32-C3 固件 + 后端全部 MIT 开源</p>
+        <div class="hero-label" data-i18n="hero_label">FindItem 镜像 · ESP32-C3 + MQTT 参考原型</div>
+        <h1 data-i18n="hero_h1" data-i18n-html><span class="it">快速</span><br>找到你要的<span class="it">零件</span></h1>
+        <p class="hero-sub" data-i18n="hero_sub">单箱参考原型已完成；约 30 箱学校部署仍在评估 · 本页为静态互动模拟</p>
         <div class="hero-actions">
             <a href="#demo" class="btn btn-fill" data-i18n="hero_cta1">试试看 →</a>
             <a href="#how" class="btn btn-ghost" data-i18n="hero_cta2">了解原理</a>
             <a href="https://github.com/HarryXin0919/FindItem" target="_blank" rel="noopener" class="hero-srclink"><svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span data-i18n="hero_cta3">查看源码</span></a>
         </div>
-        <div class="hero-visual loc" aria-hidden="true">
+        <div class="hero-visual loc" role="button" tabindex="0" aria-label="打开体验模拟" id="hero-locator">
             <div class="loc-card">
                 <div class="loc-head">
                     <span class="loc-status"><span class="loc-dot"></span><span id="loc-state">定位中…</span></span>
@@ -904,8 +950,8 @@
                 <div class="loc-grid" id="loc-grid"></div>
                 <div class="loc-foot">
                     <span class="loc-beepwrap" id="loc-beepwrap"><span class="loc-wave"><i></i><i></i><i></i><i></i><i></i></span><span class="loc-beep" id="loc-beep">♪</span></span>
-                    <span class="loc-meta">&lt; 30s</span>
-                    <span class="loc-meta" id="loc-users">7 在线</span>
+                    <span class="loc-meta">设计目标</span>
+                    <span class="loc-meta" id="loc-users">规划中</span>
                 </div>
             </div>
         </div>
@@ -957,20 +1003,20 @@
             <div class="unbox-stats">
                 <div class="stats-grid">
                     <div class="stat">
-                        <div class="stat-num">40<span class="stat-unit" data-i18n="stat_unit_box">箱</span></div>
-                        <div class="stat-label" data-i18n="stat_boxes">零件箱覆盖</div>
+                        <div class="stat-num">30<span class="stat-unit" data-i18n="stat_unit_box">箱</span></div>
+                        <div class="stat-label" data-i18n="stat_boxes">学校部署目标（规划中）</div>
                     </div>
                     <div class="stat">
-                        <div class="stat-num">7<span class="stat-unit" data-i18n="stat_unit_people">人</span></div>
-                        <div class="stat-label" data-i18n="stat_concurrent">同时查找</div>
+                        <div class="stat-num">3<span class="stat-unit" data-i18n="stat_unit_rows">排</span></div>
+                        <div class="stat-label" data-i18n="stat_concurrent">现场布局</div>
                     </div>
                     <div class="stat">
-                        <div class="stat-num">&lt;30<span class="stat-unit">s</span></div>
-                        <div class="stat-label" data-i18n="stat_time">定位时间</div>
+                        <div class="stat-num">10<span class="stat-unit" data-i18n="stat_unit_each">箱/排</span></div>
+                        <div class="stat-label" data-i18n="stat_time">每排箱数</div>
                     </div>
                     <div class="stat">
-                        <div class="stat-num">¥25</div>
-                        <div class="stat-label" data-i18n="stat_cost">单箱成本</div>
+                        <div class="stat-num">¥108</div>
+                        <div class="stat-label" data-i18n="stat_cost">分排控制估算</div>
                     </div>
                 </div>
             </div>
@@ -990,19 +1036,19 @@
                 <div class="step reveal reveal-delay-1" onclick="openStep(1)" style="cursor:pointer">
                     <div class="step-num">01</div>
                     <h3 data-i18n="step1_title">搜索</h3>
-                    <p data-i18n="step1_desc">手机扫码打开网页，输入零件名称或型号</p>
+                    <p data-i18n="step1_desc">在静态模拟中输入零件名称、型号或类别</p>
                     <div class="step-more" data-i18n="step_more">查看详情 →</div>
                 </div>
                 <div class="step reveal reveal-delay-2" onclick="openStep(2)" style="cursor:pointer">
                     <div class="step-num">02</div>
                     <h3 data-i18n="step2_title">定位</h3>
-                    <p data-i18n="step2_desc">对应零件箱自动响铃闪灯，颜色和节奏区分不同用户</p>
+                    <p data-i18n="step2_desc">单箱参考原型可亮灯响铃；本页仅模拟定位状态</p>
                     <div class="step-more" data-i18n="step_more">查看详情 →</div>
                 </div>
                 <div class="step reveal reveal-delay-3" onclick="openStep(3)" style="cursor:pointer">
                     <div class="step-num">03</div>
                     <h3 data-i18n="step3_title">取件</h3>
-                    <p data-i18n="step3_desc">拿到零件，点击确认，停止响铃，整个过程不到 30 秒</p>
+                    <p data-i18n="step3_desc">本页点击确认只结束模拟；现场联动仍待试点验证</p>
                     <div class="step-more" data-i18n="step_more">查看详情 →</div>
                 </div>
             </div>
@@ -1017,30 +1063,38 @@
             <div class="feature-grid reveal reveal-delay-2">
                 <div class="feature" onclick="openFeature(1)" style="cursor:pointer">
                     <div class="feature-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
-                    <h3 data-i18n="feat1_title">模糊搜索</h3>
+                    <h3 data-i18n="feat1_title">关键词搜索</h3>
                     <p data-i18n="feat1_desc">输入名称、型号或类别，实时匹配，不用翻箱倒柜</p>
                 </div>
                 <div class="feature" onclick="openFeature(2)" style="cursor:pointer">
                     <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
-                    <h3 data-i18n="feat2_title">多人并发</h3>
-                    <p data-i18n="feat2_desc">最多 7 人同时查找，每人分配不同颜色的 LED 和蜂鸣器节奏</p>
+                    <h3 data-i18n="feat2_title">多人并发（规划中）</h3>
+                    <p data-i18n="feat2_desc">规划中：多人同时查找，每人分配不同颜色和节奏</p>
                 </div>
                 <div class="feature" onclick="openFeature(3)" style="cursor:pointer">
                     <div class="feature-icon"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
-                    <h3 data-i18n="feat3_title">飞书登录</h3>
-                    <p data-i18n="feat3_desc">可选的 OAuth 身份验证，自托管可控</p>
+                    <h3 data-i18n="feat3_title">飞书登录（规划中）</h3>
+                    <p data-i18n="feat3_desc">规划中：可选 OAuth 身份验证，自托管可控</p>
                 </div>
                 <div class="feature" onclick="openFeature(4)" style="cursor:pointer">
                     <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg></div>
-                    <h3 data-i18n="feat4_title">电量监控</h3>
-                    <p data-i18n="feat4_desc">电池电压实时监测，低电量自动飞书通知管理员</p>
+                    <h3 data-i18n="feat4_title">电量监控（规划中）</h3>
+                    <p data-i18n="feat4_desc">规划中：电池电压监测与低电量通知</p>
                 </div>
                 <div class="feature wide" onclick="openFeature(5)" style="cursor:pointer">
                     <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div>
-                    <h3 data-i18n="feat5_title">零件管理</h3>
-                    <p data-i18n="feat5_desc">管理员可增删改查零件信息，按名称、型号、类别搜索，每个箱子最多 3 种零件，清晰明了</p>
+                    <h3 data-i18n="feat5_title">零件管理（规划中）</h3>
+                    <p data-i18n="feat5_desc">规划中：管理员后台 CRUD，按名称/型号/类别搜索</p>
                 </div>
             </div>
+        </div>
+    </section>
+
+    <!-- Demo simulation disclaimer -->
+    <section class="demo-disclaimer" id="demo-disclaimer" style="background: var(--accent-dim); border-top: 1px solid var(--surface-border); border-bottom: 1px solid var(--surface-border); padding: 16px 24px; text-align: center;">
+        <div style="max-width: 720px; margin: 0 auto; display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap;">
+            <svg viewBox="0 0 24 24" style="width:18px;height:18px;stroke:var(--accent-ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            <span style="font-size: 14px; color: var(--text); font-weight: 500;" data-i18n="demo_disclaimer">交互模拟 · 使用示意数据 · 不会控制实体设备</span>
         </div>
     </section>
 
@@ -1081,25 +1135,27 @@
                 </div>
             </div>
 
+            <div class="sr-only" id="demo-step-status" role="status" aria-live="polite" aria-atomic="true"></div>
+
             <div class="demo-panels reveal reveal-delay-2">
 
                 <!-- Step 1: Entry -->
                 <div class="demo-panel active" id="panel-entry">
                     <div class="entry-cards">
-                        <div class="entry-card" onclick="goToStep(2)">
+                        <button class="entry-card" type="button" onclick="goToStep(2)">
                             <div class="entry-card-icon">
                                 <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
                             </div>
-                            <h4 data-i18n="entry_qr_title">扫码进入</h4>
-                            <p data-i18n="entry_qr_desc">每个零件箱上贴有二维码，手机扫码直接打开操控页</p>
-                        </div>
-                        <div class="entry-card" onclick="goToStep(2)">
+                            <h4 data-i18n="entry_qr_title">二维码入口（规划中）</h4>
+                            <p data-i18n="entry_qr_desc">规划中：未来为箱体贴码；本页点击仅继续静态模拟</p>
+                        </button>
+                        <button class="entry-card" type="button" onclick="goToStep(2)">
                             <div class="entry-card-icon">
                                 <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
                             </div>
-                            <h4 data-i18n="entry_chat_title">飞书机器人</h4>
-                            <p data-i18n="entry_chat_desc">在飞书群中 @寻物机器人 发送零件名称即可定位</p>
-                        </div>
+                            <h4 data-i18n="entry_chat_title">飞书机器人（规划中）</h4>
+                            <p data-i18n="entry_chat_desc">规划中：在飞书群中 @机器人 发送零件名称</p>
+                        </button>
                     </div>
                     <div style="text-align:center;color:var(--text-dimmer);font-size:13px;display:flex;align-items:center;justify-content:center;gap:6px"><svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="m3 3 7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/><path d="m13 13 6 6"/></svg><span data-i18n="entry_hint">点击任意方式继续演示</span></div>
                 </div>
@@ -1114,6 +1170,7 @@
                             <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
                             <input type="text" class="demo-input" id="demo-input" aria-label="搜索零件 Search parts" data-i18n-placeholder="demo_placeholder" placeholder="M3 螺丝、轴承、齿轮..." oninput="demoSearch()">
                         </div>
+                        <div class="demo-status" id="demo-status" role="status" aria-live="polite"></div>
                         <div class="demo-results" id="demo-results"></div>
                     </div>
                 </div>
@@ -1121,7 +1178,7 @@
                 <!-- Step 3: Locate -->
                 <div class="demo-panel" id="panel-locate">
                     <div class="demo-box locate-panel">
-                        <div class="locate-info" data-i18n="locate_info">正在定位零件...</div>
+                        <div class="locate-info" data-i18n="locate_info">正在模拟定位...</div>
                         <div class="locate-part-name" id="locate-part-name"></div>
                         <div class="locate-box-visual" id="locate-box-visual">
                             <svg class="locate-bin" viewBox="0 0 120 112" aria-hidden="true">
@@ -1131,7 +1188,7 @@
                                 <circle class="lb-led" cx="84" cy="56" r="6"/>
                             </svg>
                             <div class="locate-box-id" id="locate-box-id"></div>
-                            <div class="locate-buzzer" style="display:flex;align-items:center;justify-content:center;gap:6px"><svg viewBox="0 0 24 24" style="width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg><span data-i18n="locate_buzzer">蜂鸣器响铃中</span></div>
+                            <div class="locate-buzzer" style="display:flex;align-items:center;justify-content:center;gap:6px"><svg viewBox="0 0 24 24" style="width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg><span data-i18n="locate_buzzer">模拟：蜂鸣器响铃中</span></div>
                         </div>
                         <div class="locate-sound-waves" id="sound-waves">
                             <div class="sound-bar"></div>
@@ -1153,8 +1210,8 @@
                         <div class="confirm-success">
                             <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
                         </div>
-                        <h3 style="margin-top:8px" data-i18n="confirm_title">定位完成</h3>
-                        <p data-i18n="confirm_desc">零件已找到，响铃已停止</p>
+                        <h3 style="margin-top:8px" data-i18n="confirm_title">模拟完成</h3>
+                        <p data-i18n="confirm_desc">静态定位流程已完成；未向实体设备发送指令</p>
                         <div class="confirm-stats">
                             <div class="confirm-stat">
                                 <div class="confirm-stat-value" id="confirm-time">3s</div>
@@ -1191,19 +1248,19 @@
                     <div class="tl-desc" data-i18n="road1_desc">1 箱、面包板、基础搜索+响铃</div>
                 </div>
                 <div class="tl-item">
-                    <div class="tl-phase">Phase 2 · <span data-i18n="road2_when">第 3-4 周</span></div>
-                    <div class="tl-title" data-i18n="road2_title">登录+多人</div>
-                    <div class="tl-desc" data-i18n="road2_desc">飞书登录、数据库、并发查找</div>
+                    <div class="tl-phase">Phase 2 · <span data-i18n="road2_when">现在</span></div>
+                    <div class="tl-title" data-i18n="road2_title">30 箱架构评估</div>
+                    <div class="tl-desc" data-i18n="road2_desc">比较独立、集中和分排控制，冻结一排试点方案</div>
                 </div>
                 <div class="tl-item dim">
-                    <div class="tl-phase">Phase 3 · <span data-i18n="road3_when">第 5-6 周</span></div>
-                    <div class="tl-title" data-i18n="road3_title">量产</div>
-                    <div class="tl-desc" data-i18n="road3_desc">PCB、3D 外壳、固件优化</div>
+                    <div class="tl-phase">Phase 3 · <span data-i18n="road3_when">规划中</span></div>
+                    <div class="tl-title" data-i18n="road3_title">一排试点</div>
+                    <div class="tl-desc" data-i18n="road3_desc">验证 10 箱线束、供电、通道标签与故障恢复</div>
                 </div>
                 <div class="tl-item dim">
-                    <div class="tl-phase">Phase 4 · <span data-i18n="road4_when">第 7-8 周</span></div>
-                    <div class="tl-title" data-i18n="road4_title">部署</div>
-                    <div class="tl-desc" data-i18n="road4_desc">40 套安装、录入零件、上线</div>
+                    <div class="tl-phase">Phase 4 · <span data-i18n="road4_when">规划中</span></div>
+                    <div class="tl-title" data-i18n="road4_title">学校部署</div>
+                    <div class="tl-desc" data-i18n="road4_desc">约 30 箱、3 排分区、录入目录并分阶段上线</div>
                 </div>
             </div>
         </div>
@@ -1214,6 +1271,8 @@
     <!-- Footer -->
     <footer>
         <div class="footer-inner">
+            <a href="https://harryxin.com/projects/finditem" data-i18n="footer_case">Harry Xin 案例页</a>
+            <span class="footer-dot">·</span>
             <a href="https://github.com/HarryXin0919/FindItem#readme" target="_blank" rel="noopener" data-i18n="footer_docs">项目文档</a>
             <span class="footer-dot">·</span>
             <a href="https://github.com/HarryXin0919/FindItem" target="_blank" rel="noopener" data-i18n="footer_source">源码</a>
@@ -1267,108 +1326,112 @@
 
         // ========== i18n ==========
         const zh = {
-            nav_how: '原理', nav_features: '功能', nav_demo: '演示', nav_roadmap: '路线图', nav_cta: '开始使用',
+            nav_how: '原理', nav_features: '功能', nav_demo: '体验模拟', nav_roadmap: '路线图', nav_cta: '开始使用',
             loading_tag: '正在定位零件…',
             skip_main: '跳到主内容',
-            hero_label: '开源零件定位系统 · ESP32 + FastAPI + MQTT',
-            hero_h1: '<span class="it">30 秒</span><br>找到你要的<span class="it">零件</span>',
-            hero_sub: '扫码搜索，箱子响铃，秒级定位 · ESP32-C3 固件 + 后端全部 MIT 开源',
+            hero_label: 'FindItem 镜像 · ESP32-C3 + MQTT 参考原型',
+            hero_h1: '<span class="it">快速</span><br>找到你要的<span class="it">零件</span>',
+            hero_sub: '单箱参考原型已完成；约 30 箱学校部署仍在评估 · 本页为静态互动模拟',
             hero_cta1: '试试看 →', hero_cta2: '了解原理', hero_cta3: '查看源码',
-            stat_unit_box: '箱', stat_unit_people: '人',
-            stat_boxes: '零件箱覆盖', stat_concurrent: '同时查找', stat_time: '定位时间', stat_cost: '单箱成本',
+            stat_unit_box: '箱', stat_unit_rows: '排', stat_unit_each: '箱/排',
+            stat_boxes: '学校部署目标（规划中）', stat_concurrent: '现场布局', stat_time: '每排箱数', stat_cost: '分排控制估算',
             unbox_hint: '向下滑动 · 开箱',
-            loc_locating: '定位中…', loc_locked: '已锁定', loc_beep: '蜂鸣中', loc_users: '7 在线',
+            loc_locating: '定位中…', loc_locked: '已锁定', loc_beep: '蜂鸣中', loc_users: '规划中',
             how_eyebrow: '原理', how_title: '三步找到零件',
-            step1_title: '搜索', step1_desc: '手机扫码打开网页，输入零件名称或型号',
-            step2_title: '定位', step2_desc: '对应零件箱自动响铃闪灯，颜色和节奏区分不同用户',
-            step3_title: '取件', step3_desc: '拿到零件，点击确认，停止响铃，整个过程不到 30 秒',
+            step1_title: '搜索', step1_desc: '在静态模拟中输入零件名称、型号或类别',
+            step2_title: '定位', step2_desc: '单箱参考原型可亮灯响铃；本页仅模拟定位状态',
+            step3_title: '取件', step3_desc: '本页点击确认只结束模拟；现场联动仍待试点验证',
             step_more: '查看详情 →',
             feat_eyebrow: '功能', feat_title: '为机器人社打造',
-            feat1_title: '模糊搜索', feat1_desc: '输入名称、型号或类别，实时匹配，不用翻箱倒柜',
-            feat2_title: '多人并发', feat2_desc: '最多 7 人同时查找，每人分配不同颜色的 LED 和蜂鸣器节奏',
-            feat3_title: '飞书登录', feat3_desc: '可选的 OAuth 身份验证，自托管可控',
-            feat4_title: '电量监控', feat4_desc: '电池电压实时监测，低电量自动飞书通知管理员',
-            feat5_title: '零件管理', feat5_desc: '管理员可增删改查零件信息，按名称、型号、类别搜索，每个箱子最多 3 种零件，清晰明了',
-            demo_eyebrow: '操控演示', demo_title: '完整操控流程',
+            feat1_title: '关键词搜索', feat1_desc: '输入名称、型号或类别，实时匹配，不用翻箱倒柜',
+            feat2_title: '多人并发（规划中）', feat2_desc: '规划中：多人同时查找，每人分配不同颜色和节奏',
+            feat3_title: '飞书登录（规划中）', feat3_desc: '规划中：可选 OAuth 身份验证，自托管可控',
+            feat4_title: '电量监控（规划中）', feat4_desc: '规划中：电池电压监测与低电量通知',
+            feat5_title: '零件管理（规划中）', feat5_desc: '规划中：管理员后台 CRUD，按名称/型号/类别搜索',
+            demo_eyebrow: '体验模拟', demo_title: '模拟操控流程',
             flow_step1: '进入', flow_step2: '搜索', flow_step3: '定位', flow_step4: '确认',
             demo_back_entry: '← 返回',
-            entry_qr_title: '扫码进入', entry_qr_desc: '每个零件箱上贴有二维码，手机扫码直接打开操控页',
-            entry_chat_title: '飞书机器人', entry_chat_desc: '在飞书群中 @寻物机器人 发送零件名称即可定位',
+            entry_qr_title: '二维码入口（规划中）', entry_qr_desc: '规划中：未来为箱体贴码；本页点击仅继续静态模拟',
+            entry_chat_title: '飞书机器人（规划中）', entry_chat_desc: '规划中：在飞书群中 @机器人 发送零件名称',
             entry_hint: '点击任意方式继续演示',
             demo_search_title: '搜索零件', demo_search_desc: '输入零件名称、型号或类别，实时匹配',
             demo_placeholder: 'M3 螺丝、轴承、齿轮...',
             demo_locate: '定位', demo_found: '已找到', demo_no_match: '无匹配结果',
-            locate_info: '正在定位零件...', locate_buzzer: '蜂鸣器响铃中',
+            locate_info: '正在模拟定位...', locate_buzzer: '模拟：蜂鸣器响铃中',
             locate_confirm_btn: '✓ 已取到零件', locate_back_btn: '← 重新搜索',
-            confirm_title: '定位完成', confirm_desc: '零件已找到，响铃已停止',
+            confirm_title: '模拟完成', confirm_desc: '静态定位流程已完成；未向实体设备发送指令',
             confirm_time_label: '定位用时', confirm_box_label: '目标箱号',
             confirm_status_done: '完成', confirm_status_label: '状态',
             confirm_again_btn: '再找一个 →',
             road_eyebrow: '路线图', road_title: '一步一步来',
             road1_when: '第 1-2 周', road1_title: 'MVP 原型', road1_desc: '1 箱、面包板、基础搜索+响铃',
-            road2_when: '第 3-4 周', road2_title: '登录+多人', road2_desc: '飞书登录、数据库、并发查找',
-            road3_when: '第 5-6 周', road3_title: '量产', road3_desc: 'PCB、3D 外壳、固件优化',
-            road4_when: '第 7-8 周', road4_title: '部署', road4_desc: '40 套安装、录入零件、上线',
+            road2_when: '现在', road2_title: '30 箱架构评估', road2_desc: '比较独立、集中和分排控制，冻结一排试点方案',
+            road3_when: '规划中', road3_title: '一排试点', road3_desc: '验证 10 箱线束、供电、通道标签与故障恢复',
+            road4_when: '规划中', road4_title: '学校部署', road4_desc: '约 30 箱、3 排分区、录入目录并分阶段上线',
+            footer_case: 'Harry Xin 案例页',
             footer_docs: '项目文档',
             footer_source: '源码',
             footer_license: 'MIT 开源协议',
             footer_copy: '寻<span class="it">物</span> Find<span class="it">Item</span> · 开源零件定位系统',
+            demo_disclaimer: '交互模拟 · 使用示意数据 · 不会控制实体设备',
         };
 
         const en = {
-            nav_how: 'How', nav_features: 'Features', nav_demo: 'Demo', nav_roadmap: 'Roadmap', nav_cta: 'Get Started',
+            nav_how: 'How', nav_features: 'Features', nav_demo: 'Simulation', nav_roadmap: 'Roadmap', nav_cta: 'Get Started',
             loading_tag: 'Locating part…',
             skip_main: 'Skip to content',
-            hero_label: 'Open-source Parts Locator · ESP32 + FastAPI + MQTT',
-            hero_h1: 'Find <span class="it">any part</span><br>in <span class="it">30 seconds</span>',
-            hero_sub: 'Search, beep, flash — located instantly · ESP32-C3 firmware + backend, all MIT-licensed',
+            hero_label: 'FindItem mirror · ESP32-C3 + MQTT reference prototype',
+            hero_h1: 'Find <span class="it">any part</span><br><span class="it">quickly</span>',
+            hero_sub: 'The one-bin reference prototype is complete; the planned 30-bin school deployment remains under evaluation',
             hero_cta1: 'Try It →', hero_cta2: 'How It Works', hero_cta3: 'View Source',
-            stat_unit_box: ' bins', stat_unit_people: ' users',
-            stat_boxes: 'Parts Bins', stat_concurrent: 'Concurrent Users', stat_time: 'Locate Time', stat_cost: 'Per Unit Cost',
+            stat_unit_box: ' bins', stat_unit_rows: ' rows', stat_unit_each: ' bins/row',
+            stat_boxes: 'School rollout target (planned)', stat_concurrent: 'On-site layout', stat_time: 'Bins per row', stat_cost: 'Row-organized control estimate',
             unbox_hint: 'Scroll to open',
-            loc_locating: 'Locating…', loc_locked: 'Locked', loc_beep: 'Beeping', loc_users: '7 online',
+            loc_locating: 'Locating…', loc_locked: 'Locked', loc_beep: 'Beeping', loc_users: 'planned',
             how_eyebrow: 'How It Works', how_title: 'Three steps to any part',
-            step1_title: 'Search', step1_desc: 'Scan QR code on your phone, type the part name or model number',
-            step2_title: 'Locate', step2_desc: 'The target box beeps and flashes LEDs — colors and rhythms distinguish users',
-            step3_title: 'Pick Up', step3_desc: 'Grab the part, tap confirm, done — under 30 seconds total',
+            step1_title: 'Search', step1_desc: 'Type a part name, model, or category in the static simulation',
+            step2_title: 'Locate', step2_desc: 'The one-bin prototype can light and beep; this page only simulates that state',
+            step3_title: 'Pick Up', step3_desc: 'Confirming here only ends the simulation; site control still needs pilot validation',
             step_more: 'Learn more →',
             feat_eyebrow: 'Features', feat_title: 'For makerspaces, labs & workshops',
-            feat1_title: 'Smart Search', feat1_desc: 'Search by name, model, or category with instant fuzzy matching',
-            feat2_title: 'Multi-user', feat2_desc: 'Up to 7 people searching simultaneously, each with unique LED color and beep pattern',
-            feat3_title: 'Feishu Login', feat3_desc: 'Optional OAuth authentication — self-hostable and under your control',
-            feat4_title: 'Battery Monitor', feat4_desc: 'Real-time voltage monitoring with automatic low-battery alerts via Feishu',
-            feat5_title: 'Parts Management', feat5_desc: 'Admins can add, edit, and search parts by name, model, or category — max 3 part types per box',
-            demo_eyebrow: 'Live Demo', demo_title: 'Complete Control Flow',
+            feat1_title: 'Smart Search', feat1_desc: 'Search by name, model, or category with keyword matching',
+            feat2_title: 'Multi-user (planned)', feat2_desc: 'Planned: multiple concurrent users with unique colors and rhythms',
+            feat3_title: 'Feishu Login (planned)', feat3_desc: 'Planned: optional OAuth auth, self-hostable and under your control',
+            feat4_title: 'Battery Monitor (planned)', feat4_desc: 'Planned: battery voltage monitoring and low-battery alerts',
+            feat5_title: 'Parts Management (planned)', feat5_desc: 'Planned: admin CRUD, search by name/model/category',
+            demo_eyebrow: 'Interactive Simulation', demo_title: 'Simulated Control Flow',
             flow_step1: 'Enter', flow_step2: 'Search', flow_step3: 'Locate', flow_step4: 'Confirm',
             demo_back_entry: '← Back',
-            entry_qr_title: 'Scan QR', entry_qr_desc: 'Each parts bin has a QR code — scan to open the control page',
-            entry_chat_title: 'Feishu Bot', entry_chat_desc: '@FindItem bot in Feishu group chat, send part name to locate',
+            entry_qr_title: 'QR entry (planned)', entry_qr_desc: 'Planned: add labels to future bins; clicking here only continues the static simulation',
+            entry_chat_title: 'Feishu Bot (planned)', entry_chat_desc: 'Planned: @FindItem bot in group chat to locate parts',
             entry_hint: 'Click any method to continue',
             demo_search_title: 'Search Parts', demo_search_desc: 'Type part name, model, or category for instant matching',
             demo_placeholder: 'M3 screw, bearing, gear...',
             demo_locate: 'Locate', demo_found: 'Found', demo_no_match: 'No matches',
-            locate_info: 'Locating part...', locate_buzzer: 'Buzzer active',
+            locate_info: 'Simulating locate...', locate_buzzer: 'Simulation: buzzer active',
             locate_confirm_btn: '✓ Part Retrieved', locate_back_btn: '← Search Again',
-            confirm_title: 'Located', confirm_desc: 'Part found, buzzer stopped',
+            confirm_title: 'Simulation complete', confirm_desc: 'The static locate flow is complete; no command was sent to physical hardware',
             confirm_time_label: 'Time', confirm_box_label: 'Target Box',
             confirm_status_done: 'Done', confirm_status_label: 'Status',
             confirm_again_btn: 'Find Another →',
             road_eyebrow: 'Roadmap', road_title: 'Step by step',
             road1_when: 'Week 1-2', road1_title: 'MVP', road1_desc: '1 box, breadboard, basic search + beep',
-            road2_when: 'Week 3-4', road2_title: 'Auth + Multi-user', road2_desc: 'Feishu login, database, concurrent search',
-            road3_when: 'Week 5-6', road3_title: 'Production', road3_desc: 'PCB design, 3D case, firmware, batch flash',
-            road4_when: 'Week 7-8', road4_title: 'Deploy', road4_desc: 'Install 40 units, catalog parts, go live',
+            road2_when: 'Now', road2_title: '30-bin architecture study', road2_desc: 'Compare per-bin, central and row-organized control; freeze the one-row pilot',
+            road3_when: 'Planned', road3_title: 'One-row pilot', road3_desc: 'Validate a 10-bin harness, power, channel labels and fault recovery',
+            road4_when: 'Planned', road4_title: 'School rollout', road4_desc: 'About 30 bins across 3 rows, cataloged and released in stages',
+            footer_case: 'Harry Xin case study',
             footer_docs: 'Docs',
             footer_source: 'Source',
             footer_license: 'MIT License',
             footer_copy: 'Find<span class="it">Item</span> · Open-source Parts Locator',
+            demo_disclaimer: 'Interactive simulation · Uses demo data · Does not control physical devices',
         };
 
         let lang = 'zh';
 
         function applyLang() {
             const dict = lang === 'zh' ? zh : en;
-            document.title = lang === 'zh' ? '寻物 FindItem — 智能零件定位系统' : 'FindItem — Smart Parts Locator';
+            document.title = lang === 'zh' ? '寻物 FindItem — 开源零件定位系统' : 'FindItem — Smart Parts Locator';
             document.querySelectorAll('[data-i18n]').forEach(el => {
                 const key = el.getAttribute('data-i18n');
                 if (key in dict) {
@@ -1415,44 +1478,9 @@
         }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
         document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
-        // ========== API Abstraction Layer ==========
-        // 切换模式："demo" = 本地演示，"live" = 连接后端
-        const API_MODE = "demo";
-        const API_BASE = ""; // 后端地址，如 "https://api.example.com"
-        let currentUser = null; // 登录后从 session 获取用户信息
-
-        const Api = {
-            async search(query) {
-                if (API_MODE === "demo") return null; // demo 模式用本地 PARTS
-                return fetch(`${API_BASE}/api/search?q=${encodeURIComponent(query)}`)
-                    .then(r => r.json());
-            },
-            async locate(boxId, userId) {
-                if (API_MODE === "demo") return { ok: true };
-                return fetch(`${API_BASE}/api/find/${boxId}`, {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ user_id: userId })
-                }).then(r => r.json());
-            },
-            async stop(boxId, userId) {
-                if (API_MODE === "demo") return { ok: true };
-                return fetch(`${API_BASE}/api/stop/${boxId}`, {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ user_id: userId })
-                }).then(r => r.json());
-            },
-            async feishuAuth() {
-                if (API_MODE === "demo") return;
-                window.location.href = `${API_BASE}/api/auth/feishu`;
-            },
-            // 检查登录状态
-            async checkAuth() {
-                if (API_MODE === "demo") return { logged_in: false };
-                return fetch(`${API_BASE}/api/auth/me`).then(r => r.json());
-            }
-        };
+        // ========== Demo-only (no live API) ==========
+        // 本站仅为静态演示，不连接真实后端。
+        // All search/locate/stop logic is local simulation.
 
         // ========== Demo Flow ==========
         let currentStep = 1;
@@ -1461,11 +1489,8 @@
 
         function goToStep(step) {
             currentStep = step;
+            const dict = lang === 'zh' ? zh : en;
             // Update flow steps
-            document.querySelectorAll('.flow-step').forEach((el, i) => {
-                const s = i + 1; // step number (accounting for lines)
-                // flow-step elements are at indices 0, 2, 4, 6 (every other is flow-step-line)
-            });
             const steps = document.querySelectorAll('.flow-step');
             const lines = document.querySelectorAll('.flow-step-line');
             steps.forEach((el, i) => {
@@ -1474,16 +1499,39 @@
                 if (s < step) el.classList.add('done');
                 else if (s === step) el.classList.add('active');
             });
+            syncFlowStepAccessibility();
             lines.forEach((el, i) => {
                 el.style.background = (i + 1 < step) ? 'var(--accent)' : '';
             });
-            // Show panel
+            // Show panel first (so the target is visible before focus/announce)
             document.querySelectorAll('.demo-panel').forEach(p => p.classList.remove('active'));
             const panelId = ['panel-entry', 'panel-search', 'panel-locate', 'panel-confirm'][step - 1];
             document.getElementById(panelId).classList.add('active');
-            // Focus search input
-            if (step === 2) {
+            // Announce step change via persistent live region (outside panels, always present)
+            const stepSr = document.getElementById('demo-step-status');
+            if (stepSr) {
+                const stepKey = ['flow_step1', 'flow_step2', 'flow_step3', 'flow_step4'][step - 1];
+                const stepName = dict[stepKey] || step;
+                stepSr.textContent = (lang === 'zh' ? '步骤：' : 'Step: ') + stepName;
+            }
+            // Focus management per step
+            if (step === 1) {
+                setTimeout(() => {
+                    const firstCard = document.querySelector('#panel-entry .entry-card');
+                    if (firstCard) firstCard.focus();
+                }, 300);
+            } else if (step === 2) {
                 setTimeout(() => document.getElementById('demo-input').focus(), 300);
+            } else if (step === 3) {
+                setTimeout(() => {
+                    const confirmBtn = document.querySelector('#panel-locate .demo-action-btn.success');
+                    if (confirmBtn) confirmBtn.focus();
+                }, 300);
+            } else if (step === 4) {
+                setTimeout(() => {
+                    const againBtn = document.querySelector('#panel-confirm .demo-action-btn');
+                    if (againBtn) againBtn.focus();
+                }, 300);
             }
             // Start locate animation
             if (step === 3 && locatedPart) {
@@ -1491,16 +1539,25 @@
             }
         }
 
-        // Top flow-step indicators are clickable: jump back to an earlier step (or to Search)
+        function syncFlowStepAccessibility() {
+            document.querySelectorAll('#flow-steps .flow-step').forEach(el => {
+                const step = parseInt(el.getAttribute('data-step'), 10);
+                const available = Boolean(step && (step <= currentStep || step === 2));
+                el.style.cursor = available ? 'pointer' : 'default';
+                el.setAttribute('role', 'button');
+                el.setAttribute('tabindex', available ? '0' : '-1');
+                el.setAttribute('aria-disabled', available ? 'false' : 'true');
+            });
+        }
+
+        // Top flow-step indicators can jump back to an available step (or to Search).
         document.querySelectorAll('#flow-steps .flow-step').forEach(el => {
-            el.style.cursor = 'pointer';
-            el.setAttribute('role', 'button');
-            el.setAttribute('tabindex', '0');
             el.addEventListener('click', () => {
                 const s = parseInt(el.getAttribute('data-step'), 10);
                 if (s && (s <= currentStep || s === 2)) goToStep(s);
             });
         });
+        syncFlowStepAccessibility();
 
         function startLocateAnimation() {
             const box = document.getElementById('locate-box-visual');
@@ -1516,7 +1573,7 @@
             box.classList.remove('locating');
             waves.classList.remove('active');
             // 停止响铃（live 模式会调后端）
-            if (locatedPart) Api.stop(locatedPart.box, currentUser?.id || 'demo_user').catch(() => {});
+            // demo-only: no real stop command
             const elapsed = ((Date.now() - locateStartTime) / 1000).toFixed(1);
             document.getElementById('confirm-time').textContent = elapsed + 's';
             document.getElementById('confirm-box').textContent = locatedPart ? locatedPart.box : '';
@@ -1533,141 +1590,31 @@
 
         // ========== Demo Search ==========
         const PARTS = [
-            { name: "小零件：螺母、螺丝、垫片、套管", box: "FINDIT-001", cat: "螺母" },
-            { name: "M5防松螺母/手拧螺母/四方螺母", box: "FINDIT-001", cat: "螺母" },
-            { name: "杯头M4*8/10/12/16", box: "FINDIT-002", cat: "螺丝" },
-            { name: "半圆头M5*30/35/40", box: "FINDIT-002", cat: "螺丝" },
-            { name: "杯头M5*25/30/35", box: "FINDIT-002", cat: "螺丝" },
-            { name: "半圆头M6*10/12/16", box: "FINDIT-002", cat: "螺丝" },
-            { name: "自攻螺丝M5*25/M5*40/M2.6*5", box: "FINDIT-002", cat: "螺丝" },
-            { name: "垫片 M4*10*1/M5*12*1/M5*16*1.5", box: "FINDIT-004", cat: "垫片" },
-            { name: "套管φ5.2*11*5/8/10/12", box: "FINDIT-005", cat: "套管" },
-            { name: "M6手拧、防松、四方螺母/ M4普通螺母/ M4防松螺母", box: "FINDIT-001", cat: "螺母" },
-            { name: "杯头M4*20/25/30/更长", box: "FINDIT-002", cat: "螺丝" },
-            { name: "半圆头M5*45/及以上（自封袋）", box: "FINDIT-002", cat: "螺丝" },
-            { name: "杯头M5*40/45/50", box: "FINDIT-002", cat: "螺丝" },
-            { name: "半圆头M6*20/25/30", box: "FINDIT-002", cat: "螺丝" },
-            { name: "英制螺丝 杯头8#32*0.5/0.75/1/更长", box: "FINDIT-002", cat: "螺丝" },
-            { name: "垫片 M5*22*1.5/M6*12*1.5/M6*16*2/M6*25*2", box: "FINDIT-004", cat: "垫片" },
-            { name: "套管φ5.2*11*15/18/20/25", box: "FINDIT-005", cat: "套管" },
-            { name: "铆钉M5*13", box: "FINDIT-006", cat: "铆钉" },
-            { name: "半圆头M5*8/10/12", box: "FINDIT-002", cat: "螺丝" },
-            { name: "杯头M5*8/10/12", box: "FINDIT-002", cat: "螺丝" },
-            { name: "杯头M5*55/60/65", box: "FINDIT-002", cat: "螺丝" },
-            { name: "半圆头M6*35/40/45", box: "FINDIT-002", cat: "螺丝" },
-            { name: "英制螺丝 杯头半圆头10#32*0.375/0.5/0.75/1", box: "FINDIT-002", cat: "螺丝" },
-            { name: "垫片 M10*20*2/M14*21*1/ M14*24*2/M30*38*1", box: "FINDIT-004", cat: "垫片" },
-            { name: "套管φ6.2*11*5/8/10/15", box: "FINDIT-005", cat: "套管" },
-            { name: "铆钉M5*16/25", box: "FINDIT-006", cat: "铆钉" },
-            { name: "半圆头M5*16/20/25", box: "FINDIT-002", cat: "螺丝" },
-            { name: "杯头M5*14/16/20", box: "FINDIT-002", cat: "螺丝" },
-            { name: "杯头M5*70及更长", box: "FINDIT-002", cat: "螺丝" },
-            { name: "半圆头M6*50/及更长", box: "FINDIT-002", cat: "螺丝" },
-            { name: "英制螺丝 杯头10#32*1.25/1.5/1.75/2及更长", box: "FINDIT-002", cat: "螺丝" },
-            { name: "垫片+套管 M8*14*1/M8*14*2/M8*22*2/M8*14*5", box: "FINDIT-004", cat: "垫片" },
-            { name: "平键 2*2*8/12 3*3*8/12/16 卷销/销 4*10/12/16/20/25 5*10/12/16/20 卡簧 6/8//10/12", box: "FINDIT-007", cat: "其他" },
-            { name: "公制轴承D12/D15+其他 X四点角接触轴承  KB035XP0 KA035XP0 D12-F6901（12*24*6）/F6001（12*28*8） D15-F6702（15*21*4）/F6802（15*24*5） D15-F6902（15*28*7）", box: "FINDIT-007", cat: "其他" },
-            { name: "行星减速箱 基本组件： Ring Gear/齿轮组/螺丝/基础套装 CIM adapter falcon输出", box: "FINDIT-007", cat: "其他" },
-            { name: "金属带轮 质量好的塑料带轮", box: "FINDIT-007", cat: "其他" },
-            { name: "铝型材附件", box: "FINDIT-007", cat: "其他" },
-            { name: "公制铜套（内*外*长） 5*9*6/5*9*10 6*10*8/6*12*10 8*12*10 公制法兰铜套 SHYZ（肩型） 内*外*长/法兰D*法兰厚度 5*9*10/14*2、6*10*12/16*2、 8*12*12/20*2、10*14*12/22*2 MPFZU（薄壁肩型） 内*外*长/法兰D*法兰厚度 12*15*12/21*3 推力轴轴承 F5-10M（5*10*4）/F5-12M（5*12*4） F6-12M（6*12*4.5）/F6-14M（6*14*5） F8-14M（8*14*4）/F8-19M（8*19*7）", box: "FINDIT-007", cat: "其他" },
-            { name: "英制VEX PRO轴承 深沟球轴承 法兰轴承： ThunderHex-1/2‘’（217-4006） ThunderHex-3/8‘’（217-5829） HEX-1/2‘’（217-3875） HEX-3/8‘’（217-2735）", box: "FINDIT-003", cat: "螺丝" },
-            { name: "行星减速箱成品及第三方行星减速箱", box: "FINDIT-007", cat: "其他" },
-            { name: "起步齿轮：775（6）/Falcon（8/10/12/14）                   /CIM（12） 起步带轮：775（3M-12T）                   /Falcon（5M）", box: "FINDIT-007", cat: "其他" },
-            { name: "VEX PRO 法兰铜套 9.525塑料217-7435   9.25*15.88 9.525铜    217-7346 12.7塑料  217-7347   13.75*19.05 12.7铜     217-7348", box: "FINDIT-007", cat: "其他" },
-            { name: "VEX传动件-Adapter 轴夹环12.7 轴夹环9.525 1/2''六角联轴器 8mm to 1/2'' adapter Falcon to 1/2'' adapter", box: "FINDIT-007", cat: "其他" },
-            { name: "绳索系统： 外螺纹鱼眼M6 绳箍、正反牙张紧器 收线器 尼龙绳 宽扁绳", box: "FINDIT-007", cat: "其他" },
-            { name: "齿轮（每两格一串，共四串） 20DP1/2'hex齿轮： 钢18/20/22/24 铝26/28/30/32/36/40 20DP3/8'hex齿轮： 公制齿轮：", box: "FINDIT-007", cat: "其他" },
-            { name: "公制法兰轴承D5/D6/D8/D10 D5-F685（5*11*5）/F605（5*14*5） D5-F625（5*16*5）/F635（5*19*6） D6-F686（6*13*5） D6-F696（6*15*5）/F606（6*17*6） D6-F626（6*19*6）/F636（6*22*7） D8-FMR148（8*14*4）/ F688（8*16*5） D8-F698（8*19*6）/F 608（8*22*7） D8-F628 (8*24*8) D10-F6800（10*19*5）/F6900（6*22*6） D10-F6000（10*26*8）/F6200（10*30*9）", box: "FINDIT-007", cat: "其他" },
-            { name: "VEX传动件-法兰 塑料法兰1/2” Hex Plastic VersaHub 4009 传扭法兰1.125\" Bearing Pilot Plastic VersaHub 3234 铝法兰1/2” Hex Aluminum VersaHub 2592", box: "FINDIT-007", cat: "其他" },
-            { name: "公制轴承", box: "FINDIT-007", cat: "其他" },
-            { name: "齿轮 20DP1/2'hex齿轮，铝带万用孔及普通 42-56横穿一串： 56-70斜横穿一串 72-84平躺一竖", box: "FINDIT-007", cat: "其他" },
-            { name: "套管 M8*14*8/M8*14*12/M8*14*15/M8*14*20", box: "FINDIT-005", cat: "套管" },
-            { name: "M3防松螺母、普通螺母/ M4普通螺母/ M4防松螺母", box: "FINDIT-001", cat: "螺母" },
-            { name: "铆钉M4*13 沉头铆钉M5*13 钢铆钉M5*13", box: "FINDIT-006", cat: "铆钉" },
-            { name: "杯头M3*20/25/30/更长", box: "FINDIT-003", cat: "螺丝" },
-            { name: "杯头M5*70/80/90", box: "FINDIT-003", cat: "螺丝" },
-            { name: "垫片 M5*22*1.5/M6*12*1.5/M6*16*1.5/M6*25*1.5", box: "FINDIT-004", cat: "垫片" },
-            { name: "M5防松螺母 M5手拧螺母 M5四方螺母", box: "FINDIT-001", cat: "螺母" },
-            { name: "杯头M5*100/及以上", box: "FINDIT-003", cat: "螺丝" },
-            { name: "M6手拧、防松、四方螺母/ M8防松螺母、尼龙螺母/ M10防松螺母、尼龙螺母/", box: "FINDIT-001", cat: "螺母" },
-            { name: "M8螺丝/M10螺丝（自封袋）", box: "FINDIT-007", cat: "其他" },
-            { name: "杯头M3*8/10/12/16", box: "FINDIT-003", cat: "螺丝" },
-            { name: "半圆头m4*16/m5*25", box: "FINDIT-003", cat: "螺丝" },
-            { name: "113、506电控件", box: "FINDIT-008", cat: "电控" },
-            { name: "各种快速接头", box: "FINDIT-009", cat: "接头" },
-            { name: "120A开关", box: "FINDIT-010", cat: "传感器" },
-            { name: "小接线板（白色）", box: "FINDIT-011", cat: "线材" },
-            { name: "506+113电控", box: "FINDIT-008", cat: "电控" },
-            { name: "120欧姆电阻", box: "FINDIT-012", cat: "保险丝/电阻" },
-            { name: "针型端子", box: "FINDIT-013", cat: "端子" },
-            { name: "热缩管小", box: "FINDIT-014", cat: "热缩管" },
-            { name: "Wago快速接头 小型 1to1 小型 180度转向 大型 180度转向", box: "FINDIT-009", cat: "接头" },
-            { name: "光电门/微动开关", box: "FINDIT-010", cat: "传感器" },
-            { name: "VRM Braker/断路器", box: "FINDIT-015", cat: "控制器" },
-            { name: "保险丝 120Ω电阻", box: "FINDIT-012", cat: "保险丝/电阻" },
-            { name: "冷压管端子", box: "FINDIT-013", cat: "端子" },
-            { name: "热缩管大", box: "FINDIT-014", cat: "热缩管" },
-            { name: "杜邦线", box: "FINDIT-011", cat: "线材" },
-            { name: "国产分电器", box: "FINDIT-016", cat: "电源" },
-            { name: "编码器", box: "FINDIT-010", cat: "传感器" },
-            { name: "摄像头", box: "FINDIT-010", cat: "传感器" },
-            { name: "热缩防水端子 小铜鼻子", box: "FINDIT-013", cat: "端子" },
-            { name: "国产快速接头 小型2 to 2 大型2 to 2 巨型2 to 2", box: "FINDIT-009", cat: "接头" },
-            { name: "各种信号线转换头", box: "FINDIT-011", cat: "线材" },
-            { name: "电池相关 SB50/大铜鼻子", box: "FINDIT-013", cat: "端子" },
-            { name: "RoboRio", box: "FINDIT-015", cat: "控制器" },
-            { name: "国产分电板接线盒（绿）", box: "FINDIT-011", cat: "线材" },
-            { name: "电焊及附件", box: "FINDIT-008", cat: "电控" },
-            { name: "国产快速接头 2 to多 多to多 多to多", box: "FINDIT-009", cat: "接头" },
-            { name: "LED灯带", box: "FINDIT-017", cat: "LED/灯" },
-            { name: "RSL/PCM 陀螺仪", box: "FINDIT-015", cat: "控制器" },
-            { name: "路由器及附件", box: "FINDIT-018", cat: "网络设备" },
-            { name: "信号灯RSL", box: "FINDIT-017", cat: "LED/灯" },
-            { name: "VRM PCM", box: "FINDIT-015", cat: "控制器" },
-            { name: "radio power module/ mini power module", box: "FINDIT-008", cat: "电控" },
-            { name: "电源转接头", box: "FINDIT-009", cat: "接头" },
-            { name: "保险丝（大、小）", box: "FINDIT-012", cat: "保险丝/电阻" },
-            { name: "管端子/裸铜管/", box: "FINDIT-013", cat: "端子" },
-            { name: "冷压管端子（黄色） BV5.5 10/12awg", box: "FINDIT-013", cat: "端子" },
-            { name: "冷压 铜管 BN0.5 22awg", box: "FINDIT-008", cat: "电控" },
-            { name: "小号铜鼻端子/多PIN对接端子", box: "FINDIT-013", cat: "端子" },
-            { name: "针形端子", box: "FINDIT-013", cat: "端子" },
-            { name: "针型端子（蓝） 7508 18awg", box: "FINDIT-013", cat: "端子" },
-            { name: "针型端子（红） 0308 22awg", box: "FINDIT-013", cat: "端子" },
-            { name: "针型端子（黄） 6012 10awg", box: "FINDIT-013", cat: "端子" },
-            { name: "针型端子（黑） 4012 12awg", box: "FINDIT-013", cat: "端子" },
-            { name: "交换机", box: "FINDIT-018", cat: "网络设备" },
-            { name: "灯条/灯带", box: "FINDIT-017", cat: "LED/灯" },
-            { name: "热缩管", box: "FINDIT-014", cat: "热缩管" },
-            { name: "白路由器/国产路由", box: "FINDIT-018", cat: "网络设备" },
-            { name: "黑路由器及电源", box: "FINDIT-018", cat: "网络设备" },
-            { name: "国产稳压器", box: "FINDIT-016", cat: "电源" },
-            { name: "光电门、微动开关", box: "FINDIT-010", cat: "传感器" },
-            { name: "视觉/limelight", box: "FINDIT-010", cat: "传感器" },
-            { name: "电池相关", box: "FINDIT-019", cat: "电池相关" },
-            { name: "电池专用铜鼻子SC25-6", box: "FINDIT-013", cat: "端子" },
-            { name: "安德森端子 普通 8/10 awg 测试线", box: "FINDIT-013", cat: "端子" },
-            { name: "安德森端子 优质 4/6 awg 电池线 SB50", box: "FINDIT-013", cat: "端子" },
-            { name: "杜邦线/PWM线", box: "FINDIT-011", cat: "线材" },
-            { name: "陀螺仪", box: "FINDIT-010", cat: "传感器" },
-            { name: "网线接头/POE", box: "FINDIT-009", cat: "接头" },
-            { name: "组合高度340，长640 共计4*5=20个（2+3）*4组合", box: "FINDIT-020", cat: "传动件" },
-            { name: "每抽最多7隔板 共计8格", box: "FINDIT-020", cat: "传动件" },
-            { name: "公制轴承 内径4、5、6", box: "FINDIT-021", cat: "轴承" },
-            { name: "1/2’铜套 3/8‘铜套", box: "FINDIT-022", cat: "铜套" },
-            { name: "Kraken起步齿轮", box: "FINDIT-023", cat: "齿轮" },
-            { name: "星型减速箱 减速部分", box: "FINDIT-024", cat: "减速箱" },
-            { name: "公制轴承 内径8及以上", box: "FINDIT-021", cat: "轴承" },
-            { name: "公制铜套", box: "FINDIT-022", cat: "铜套" },
-            { name: "Kraken起步带轮", box: "FINDIT-023", cat: "齿轮" },
-            { name: "星型减速箱 BaseKit 星型减速箱 Adapter", box: "FINDIT-024", cat: "减速箱" },
-            { name: "1/2'Hex轴承 1/2'ThunderHex轴承", box: "FINDIT-021", cat: "轴承" },
-            { name: "轴箍 法兰/Hub", box: "FINDIT-025", cat: "连接件" },
-            { name: "Falcon起步齿轮 Falcon起步带轮", box: "FINDIT-023", cat: "齿轮" },
-            { name: "3/8'Hex轴承 3/8'圆轴承", box: "FINDIT-021", cat: "轴承" },
-            { name: "各类Adapter 联轴器", box: "FINDIT-025", cat: "连接件" },
-            { name: "CIM/775等旧电机起步齿轮", box: "FINDIT-023", cat: "齿轮" },
+            { name: "M3 杯头螺丝 M3×8/10/12/16", name_en: "M3 Socket Head Cap Screws M3×8/10/12/16", box: "FINDIT-003", cat: "螺丝", cat_en: "Screws" },
+            { name: "M4 杯头螺丝 M4×8/10/12/16/20", name_en: "M4 Socket Head Cap Screws M4×8/10/12/16/20", box: "FINDIT-002", cat: "螺丝", cat_en: "Screws" },
+            { name: "M5 杯头螺丝 M5×8/10/12/16/20/25", name_en: "M5 Socket Head Cap Screws M5×8/10/12/16/20/25", box: "FINDIT-002", cat: "螺丝", cat_en: "Screws" },
+            { name: "M5 半圆头螺丝 M5×12/16/20/25/30", name_en: "M5 Button Head Screws M5×12/16/20/25/30", box: "FINDIT-002", cat: "螺丝", cat_en: "Screws" },
+            { name: "M6 杯头螺丝 M6×10/12/16/20/25", name_en: "M6 Socket Head Cap Screws M6×10/12/16/20/25", box: "FINDIT-002", cat: "螺丝", cat_en: "Screws" },
+            { name: "英制螺丝 8#-32 杯头 0.5\"/0.75\"/1\"", name_en: "Imperial Screws 8#-32 SHCS 0.5\"/0.75\"/1\"", box: "FINDIT-002", cat: "螺丝", cat_en: "Screws" },
+            { name: "M3 防松螺母 / 普通螺母", name_en: "M3 Nylon Lock Nuts / Hex Nuts", box: "FINDIT-001", cat: "螺母", cat_en: "Nuts" },
+            { name: "M4 防松螺母 / 普通螺母", name_en: "M4 Nylon Lock Nuts / Hex Nuts", box: "FINDIT-001", cat: "螺母", cat_en: "Nuts" },
+            { name: "M5 防松螺母 / 手拧螺母 / 四方螺母", name_en: "M5 Nylon Lock Nuts / Wing Nuts / Square Nuts", box: "FINDIT-001", cat: "螺母", cat_en: "Nuts" },
+            { name: "M6 防松螺母 / 手拧螺母 / 四方螺母", name_en: "M6 Nylon Lock Nuts / Wing Nuts / Square Nuts", box: "FINDIT-001", cat: "螺母", cat_en: "Nuts" },
+            { name: "M4 / M5 平垫片", name_en: "M4 / M5 Flat Washers", box: "FINDIT-004", cat: "垫片", cat_en: "Washers" },
+            { name: "M6 / M8 / M10 平垫片", name_en: "M6 / M8 / M10 Flat Washers", box: "FINDIT-004", cat: "垫片", cat_en: "Washers" },
+            { name: "φ5.2 套管 长度 5/8/10/12/15/20", name_en: "φ5.2 Spacers Length 5/8/10/12/15/20mm", box: "FINDIT-005", cat: "套管", cat_en: "Spacers" },
+            { name: "M8 套管 / 垫片组合", name_en: "M8 Spacers / Washer Kit", box: "FINDIT-005", cat: "套管", cat_en: "Spacers" },
+            { name: "M4 / M5 铆钉", name_en: "M4 / M5 Rivets", box: "FINDIT-006", cat: "铆钉", cat_en: "Rivets" },
+            { name: "公制法兰轴承 D5 / D6 / D8 / D10", name_en: "Metric Flanged Bearings D5 / D6 / D8 / D10", box: "FINDIT-021", cat: "轴承", cat_en: "Bearings" },
+            { name: "1/2\" Hex 轴承 / ThunderHex 轴承", name_en: "1/2\" Hex Bearings / ThunderHex Bearings", box: "FINDIT-021", cat: "轴承", cat_en: "Bearings" },
+            { name: "3/8\" Hex 轴承 / 圆轴承", name_en: "3/8\" Hex Bearings / Round Bearings", box: "FINDIT-021", cat: "轴承", cat_en: "Bearings" },
+            { name: "VEX PRO 深沟球轴承 / 法兰轴承", name_en: "VEX PRO Deep Groove Bearings / Flanged Bearings", box: "FINDIT-003", cat: "轴承", cat_en: "Bearings" },
+            { name: "Falcon 起步齿轮 8T / 10T / 12T / 14T", name_en: "Falcon Pinion Gears 8T / 10T / 12T / 14T", box: "FINDIT-023", cat: "齿轮", cat_en: "Gears" },
+            { name: "Kraken 起步齿轮 / 起步带轮", name_en: "Kraken Pinion Gears / Pulleys", box: "FINDIT-023", cat: "齿轮", cat_en: "Gears" },
+            { name: "CIM / 775 电机起步齿轮", name_en: "CIM / 775 Motor Pinion Gears", box: "FINDIT-023", cat: "齿轮", cat_en: "Gears" },
+            { name: "公制铜套 / 法兰铜套", name_en: "Metric Bronze Bushings / Flanged Bushings", box: "FINDIT-022", cat: "铜套", cat_en: "Bushings" },
+            { name: "电控件 RoboRIO / VRM / PCM", name_en: "Electronics RoboRIO / VRM / PCM", box: "FINDIT-015", cat: "电控", cat_en: "Electronics" },
+            { name: "传感器 光电门 / 微动开关 / 编码器", name_en: "Sensors Photo Gate / Limit Switch / Encoder", box: "FINDIT-010", cat: "传感器", cat_en: "Sensors" },
         ];
 
         let activePart = null;
@@ -1682,33 +1629,39 @@
         function demoSearch() {
             const q = document.getElementById('demo-input').value.trim().toLowerCase();
             const div = document.getElementById('demo-results');
+            const status = document.getElementById('demo-status');
             const dict = lang === 'zh' ? zh : en;
-            if (!q) { div.innerHTML = ''; return; }
             const isEn = lang === 'en';
+            if (!q) {
+                div.innerHTML = '';
+                status.textContent = '';
+                return;
+            }
             const m = PARTS.filter(p => {
                 const name = isEn ? (p.name_en || p.name) : p.name;
                 const cat = isEn ? (p.cat_en || p.cat) : p.cat;
                 return name.toLowerCase().includes(q) || p.name.toLowerCase().includes(q) || cat.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q);
             });
             if (!m.length) {
-                div.innerHTML = '<div style="text-align:center;color:var(--text-dimmer);padding:12px;font-size:14px">' + dict.demo_no_match + '</div>';
+                div.innerHTML = '';
+                status.textContent = dict.demo_no_match;
                 return;
             }
+            status.textContent = m.length + (isEn ? ' results' : ' 个结果');
             div.innerHTML = m.map(p => {
                 const displayName = isEn ? (p.name_en || p.name) : p.name;
                 const displayCat = isEn ? (p.cat_en || p.cat) : p.cat;
                 const idx = PARTS.indexOf(p);
                 return `
-                <div class="demo-item${activePart===p.name?' active':''}" role="button" tabindex="0" data-idx="${idx}">
-                    <div>
-                        <div class="demo-item-name">${escapeHtml(displayName)}</div>
-                        <div class="demo-item-meta">${escapeHtml(displayCat)} · ${escapeHtml(p.box)}</div>
-                    </div>
-                    <button class="demo-btn${activePart===p.name?' active':''}">${activePart===p.name?dict.demo_found:dict.demo_locate}</button>
-                </div>`;
+                <button class="demo-item-btn${activePart===p.name?' active':''}" data-idx="${idx}" aria-label="${activePart===p.name?dict.demo_found:dict.demo_locate} ${escapeHtml(displayName)}">
+                    <span class="demo-item-text">
+                        <span class="demo-item-name">${escapeHtml(displayName)}</span>
+                        <span class="demo-item-meta">${escapeHtml(displayCat)} · ${escapeHtml(p.box)}</span>
+                    </span>
+                    <span class="demo-btn-label">${activePart===p.name?dict.demo_found:dict.demo_locate}</span>
+                </button>`;
             }).join('');
-            // Bind clicks here instead of inline onclick so part names with ' or " can't break the handler.
-            div.querySelectorAll('.demo-item[data-idx]').forEach(row => {
+            div.querySelectorAll('.demo-item-btn[data-idx]').forEach(row => {
                 row.addEventListener('click', () => {
                     const part = PARTS[+row.getAttribute('data-idx')];
                     if (part) demoLocate(part.name);
@@ -1720,11 +1673,10 @@
             activePart = activePart === name ? null : name;
             if (activePart) {
                 locatedPart = PARTS.find(p => p.name === name);
-                // Set locate panel info
-                document.getElementById('locate-part-name').textContent = locatedPart.name;
+                const isEn = lang === 'en';
+                const displayName = isEn ? (locatedPart.name_en || locatedPart.name) : locatedPart.name;
+                document.getElementById('locate-part-name').textContent = displayName;
                 document.getElementById('locate-box-id').textContent = locatedPart.box;
-                // 触发定位（live 模式会调后端，demo 模式只做动画）
-                Api.locate(locatedPart.box, currentUser?.id || 'demo_user').catch(() => {});
                 goToStep(3);
             } else {
                 demoSearch();
@@ -1762,18 +1714,22 @@
         });
 
         // ========== Keyboard accessibility ==========
-        // The step / feature / entry cards are clickable <div>s — expose them to keyboard users.
-        document.querySelectorAll('.step[onclick], .feature[onclick], .entry-card[onclick]').forEach(el => {
+        // Non-native clickable elements get role=button + tabindex + Enter/Space activation.
+        // Native buttons (<button>) are skipped — the browser handles them natively.
+        document.querySelectorAll('.step[onclick], .feature[onclick]').forEach(el => {
             el.setAttribute('role', 'button');
             el.setAttribute('tabindex', '0');
         });
-        // Enter / Space activates anything exposed as a button (covers dynamically-rendered demo items too).
+        // Enter / Space activates non-native button role elements (step, feature, flow-step, hero-visual).
+        // Native buttons are excluded to prevent double-firing.
         document.addEventListener('keydown', e => {
             const t = e.target;
-            if ((e.key === 'Enter' || e.key === ' ') && t instanceof HTMLElement && t.matches('[role="button"][tabindex]')) {
-                e.preventDefault();
-                t.click();
-            }
+            if (!(e.key === 'Enter' || e.key === ' ')) return;
+            if (!(t instanceof HTMLElement)) return;
+            if (t.tagName === 'BUTTON' || t.tagName === 'A' || t.tagName === 'INPUT') return;
+            if (!t.matches('.step, .feature, .flow-step, .hero-visual.loc')) return;
+            e.preventDefault();
+            t.click();
         });
 
         // ========== Wave-split headings (split into masked words/chars; revealed by the scroll observer) ==========
@@ -2115,7 +2071,7 @@
             const fineMQ = matchMedia('(hover:hover) and (pointer:fine)');
             if (!fineMQ.matches || reduceMQ.matches) return;   // gate: desktop fine-pointer only
             const ring = document.querySelector('.cursor-ring');
-            const HOT = 'a, button, [role="button"], .demo-item, .entry-card, .step, .feature, .hero-visual.loc';
+            const HOT = 'a, button, .demo-item-btn, .entry-card, .step, .feature, .hero-visual.loc';
             const MAG = '.btn, .nav-cta, .demo-action-btn';
             let tx = window.innerWidth / 2, ty = window.innerHeight / 2, rx = tx, ry = ty, scale = 1, raf = null;
             const magnets = [];
@@ -2174,18 +2130,98 @@
             if (!toggle || !menu) return;
             const ham = toggle.querySelector('.ico-ham');
             const closeIco = toggle.querySelector('.ico-close');
+            let lastOpener = null;
+            const nav = toggle.closest('nav');
+            const initialBackgroundInert = new WeakMap();
+
+            function getBackgroundNodes() {
+                const nodes = [
+                    ...Array.from(document.body.children).filter(el => el !== menu && el !== nav && el.tagName !== 'SCRIPT'),
+                    ...Array.from(nav ? nav.querySelectorAll('.nav-brand, .nav-links, #lang-btn, #theme-btn') : [])
+                ];
+                nodes.forEach(el => {
+                    if (!initialBackgroundInert.has(el)) initialBackgroundInert.set(el, el.inert);
+                });
+                return nodes;
+            }
+
+            function getMenuItems() {
+                return Array.from(menu.querySelectorAll('a, button, [tabindex="0"]'))
+                    .filter(el => !el.hasAttribute('disabled') && el.offsetParent !== null);
+            }
+
             function setOpen(open){
                 menu.classList.toggle('open', open);
                 menu.setAttribute('aria-hidden', open ? 'false' : 'true');
                 toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
                 if (ham) ham.style.display = open ? 'none' : 'block';
                 if (closeIco) closeIco.style.display = open ? 'block' : 'none';
+
+                // inert / tabindex management
+                if (typeof menu.inert !== 'undefined') {
+                    menu.inert = !open;
+                }
+                getBackgroundNodes().forEach(el => {
+                    el.inert = open || initialBackgroundInert.get(el);
+                });
+                const items = getMenuItems();
+                items.forEach(el => {
+                    if (open) el.removeAttribute('tabindex');
+                    else el.setAttribute('tabindex', '-1');
+                });
+
+                if (open) {
+                    // Record opener
+                    lastOpener = document.activeElement === toggle ? toggle : document.activeElement;
+                    // Move focus to first item
+                    setTimeout(() => {
+                        const first = getMenuItems()[0];
+                        if (first) first.focus();
+                    }, 50);
+                } else {
+                    // Restore focus to opener
+                    if (lastOpener && typeof lastOpener.focus === 'function') {
+                        const focusTarget = lastOpener;
+                        setTimeout(() => focusTarget.focus(), 50);
+                    }
+                    lastOpener = null;
+                }
             }
+
+            // Initialize: closed state links not tabbable
+            const initialItems = getMenuItems();
+            initialItems.forEach(el => el.setAttribute('tabindex', '-1'));
+
             toggle.addEventListener('click', () => setOpen(!menu.classList.contains('open')));
+
             menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
-            document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('open')) setOpen(false); });
+
+            // Keyboard: Escape closes, Tab cycles within menu + toggle
+            document.addEventListener('keydown', e => {
+                if (!menu.classList.contains('open')) return;
+
+                if (e.key === 'Escape') {
+                    e.preventDefault();
+                    setOpen(false);
+                    return;
+                }
+
+                if (e.key === 'Tab') {
+                    const focusables = [toggle, ...getMenuItems()];
+                    if (focusables.length < 2) return;
+                    e.preventDefault();
+                    const current = focusables.indexOf(document.activeElement);
+                    const next = e.shiftKey
+                        ? (current <= 0 ? focusables.length - 1 : current - 1)
+                        : (current < 0 || current === focusables.length - 1 ? 0 : current + 1);
+                    focusables[next].focus();
+                }
+            });
+
             const wide = matchMedia('(min-width: 769px)');
-            if (wide.addEventListener) wide.addEventListener('change', e => { if (e.matches) setOpen(false); });
+            const wideHandler = (e) => { if (e.matches) setOpen(false); };
+            if (wide.addEventListener) wide.addEventListener('change', wideHandler);
+            else if (wide.addListener) wide.addListener(wideHandler);
         })();
 
         // ========== End ==========
@@ -2193,7 +2229,7 @@
     <!-- Feature Modal -->
     <div id="feature-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" onclick="if(event.target===this)closeFeature()" style="display:none;position:fixed;inset:0;z-index:200;background:rgba(0,0,0,0.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);justify-content:center;align-items:center;padding:24px">
         <div id="modal-content" style="background:var(--bg-elev);border:1px solid var(--surface-border);border-radius:24px;max-width:640px;width:100%;max-height:80vh;overflow-y:auto;padding:48px 40px;position:relative;transform:translateY(20px);opacity:0;transition:transform 0.4s cubic-bezier(0.16,1,0.3,1),opacity 0.4s;box-shadow:var(--shadow-md)">
-            <button onclick="closeFeature()" aria-label="关闭 / Close" style="position:absolute;top:16px;right:16px;background:none;border:none;color:var(--text-dim);font-size:24px;cursor:pointer;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:background 0.2s" onmouseover="this.style.background='var(--surface)'" onmouseout="this.style.background='none'">✕</button>
+            <button onclick="closeFeature()" aria-label="关闭 / Close" style="position:absolute;top:12px;right:12px;background:none;border:none;color:var(--text-dim);font-size:24px;cursor:pointer;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:background 0.2s" onmouseover="this.style.background='var(--surface)'" onmouseout="this.style.background='none'">✕</button>
             <div id="modal-icon" style="width:56px;height:56px;border-radius:14px;background:var(--accent-dim);display:flex;align-items:center;justify-content:center;margin-bottom:24px"></div>
             <h2 id="modal-title" style="font-size:28px;font-weight:600;letter-spacing:-0.03em;margin-bottom:12px;color:var(--text)"></h2>
             <p id="modal-subtitle" style="font-size:16px;color:var(--text-dim);line-height:1.6;margin-bottom:32px"></p>
